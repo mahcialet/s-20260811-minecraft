@@ -1,0 +1,64 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+group = 'dev.marmite.rsltxi'
+version = '0.1.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+neoForge {
+    version = '26.1.2.94'
+    mods { rs_ltxi_diagnostics { sourceSet(sourceSets.main) } }
+    runs {
+        diagnosticServer {
+            server()
+            gameDirectory = project.file('run-diagnostics')
+            programArgument '--nogui'
+            jvmArgument '-XX:MaxJavaStackTraceDepth=100000'
+        }
+    }
+}
+dependencies {
+    implementation files('../mods/refinedstorage-neoforge-3.2.1.jar', '../mods/refinedstorage-jei-integration-neoforge-2.0.1.jar', '../mods/ltxi-26.1.2-1.1.3.jar', '../mods/limacore-26.1.2-2.4.0.jar', '../mods/jei-26.1.2-neoforge-29.16.0.46.jar')
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('prepareDiagnostics') {
+    doLast {
+        def directory = file('run-diagnostics')
+        directory.mkdirs()
+        delete new File(directory, 'diagnostic-result.txt')
+        delete new File(directory, 'diagnostic-report.txt')
+        delete new File(directory, 'recipe-classification.json')
+        new File(directory, 'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nlevel-name=diagnostic-world\n'
+    }
+}
+tasks.named('runDiagnosticServer').configure {
+    dependsOn 'prepareDiagnostics'
+    doLast {
+        def result = file('run-diagnostics/diagnostic-result.txt')
+        if (!result.isFile() || !result.text.startsWith('PASS')) throw new GradleException('Diagnostics failed; inspect run-diagnostics/logs/latest.log')
+    }
+}
+
+// Derive the full runtime sweep inventory from the same packaged-data scanner.
+def sweepResources = layout.buildDirectory.dir('generated/sweep-resources')
+sourceSets.main.resources.srcDir(sweepResources)
+tasks.register('generateSweepInventory') {
+    inputs.file('scripts/scan_recipes.py')
+    inputs.file('../mods/ltxi-26.1.2-1.1.3.jar')
+    outputs.dir(sweepResources)
+    doLast {
+        def scanned = providers.exec {
+            commandLine 'python3', 'scripts/scan_recipes.py', '../mods/ltxi-26.1.2-1.1.3.jar', '--json'
+        }.standardOutput.asText.get()
+        def rows = new groovy.json.JsonSlurper().parseText(scanned)
+        def ids = rows.findAll { it.static_recursion_inputs || it.static_recursion_outputs }.collect { it.recipe_id }
+        def directory = sweepResources.get().asFile
+        directory.mkdirs()
+        new File(directory, 'diagnostic-recursive-recipes.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(ids)) + '\n'
+        // Keep every packaged recipe, including conditional/unloaded entries.
+        // The runtime classifier resolves registry alternatives; this inventory
+        // makes no remainder or dynamic-output success/absence claims.
+        new File(directory, 'diagnostic-classification-recipes.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(rows)) + '\n'
+    }
+}
+tasks.named('processResources').configure { dependsOn 'generateSweepInventory' }

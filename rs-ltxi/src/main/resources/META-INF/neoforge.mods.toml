@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="rs_ltxi_diagnostics"
+version="0.1.0"
+displayName="RS LTXI Investigation Diagnostics"
