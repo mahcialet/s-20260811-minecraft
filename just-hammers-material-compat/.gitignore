@@ -1,0 +1,6 @@
+.gradle/
+build/
+run/
+run-compat-tests/
+run-baseline/
+run-packaged-tests/
