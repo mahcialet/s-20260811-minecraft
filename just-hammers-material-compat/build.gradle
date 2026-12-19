@@ -1,0 +1,83 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'dev.marmite.hammercompat'
+version = '1.0.0'
+base.archivesName = 'just-hammers-material-compat'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+def hammerJar = files('../mods/just-hammers-neoforge-26.1.2.1.jar')
+dependencies {
+    compileOnly hammerJar
+    runtimeOnly hammerJar
+    testImplementation hammerJar
+}
+
+def baseline = providers.gradleProperty('baseline').map { it.toBoolean() }.getOrElse(false)
+def packagedJar = providers.gradleProperty('compat_jar').map { file(it) }
+def testDirectory = layout.projectDirectory.dir(baseline ? 'run-baseline' :
+    packagedJar.isPresent() ? 'run-packaged-tests' : 'run-compat-tests')
+def resultFile = testDirectory.file('compat-test-result.txt').asFile
+
+neoForge {
+    version = providers.gradleProperty('neo_version').getOrElse('26.1.2.94')
+    addModdingDependenciesTo sourceSets.test
+    mods {
+        justhammers_material_compat {
+            sourceSet sourceSets.main
+        }
+        hammer_compat_tests {
+            sourceSet sourceSets.test
+        }
+    }
+    runs {
+        compatTestServer {
+            server()
+            sourceSet = sourceSets.test
+            loadedMods = (baseline || packagedJar.isPresent()) ? [mods.hammer_compat_tests] :
+                [mods.justhammers_material_compat, mods.hammer_compat_tests]
+            gameDirectory = testDirectory.asFile
+            programArgument '--nogui'
+            systemProperty 'hammercompat.baseline', baseline.toString()
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('prepareCompatTestEnvironment') {
+    doLast {
+        testDirectory.asFile.mkdirs()
+        java.nio.file.Files.deleteIfExists(resultFile.toPath())
+        if (!baseline && packagedJar.isPresent()) {
+            def target = testDirectory.file('mods/just-hammers-material-compat-under-test.jar').asFile
+            target.parentFile.mkdirs()
+            java.nio.file.Files.copy(packagedJar.get().toPath(), target.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+        testDirectory.file('server.properties').asFile.text = '''server-ip=127.0.0.1
+server-port=0
+online-mode=false
+enable-query=false
+enable-rcon=false
+view-distance=2
+simulation-distance=2
+'''
+    }
+}
+
+tasks.named('runCompatTestServer') {
+    dependsOn 'prepareCompatTestEnvironment'
+    doLast {
+        if (!resultFile.isFile() || !(resultFile.text.trim() ==~ /PASS assertions=[1-9][0-9]*/)) {
+            throw new GradleException("Compatibility tests did not pass. See ${testDirectory.asFile}/logs/latest.log")
+        }
+    }
+}
+
+// These tests require a dedicated Minecraft server.
+tasks.named('test') { enabled = false }
