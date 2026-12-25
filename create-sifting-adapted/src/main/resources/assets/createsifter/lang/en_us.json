@@ -1,3 +1,8 @@
 {
-  "itemGroup.createsifter.main": "Create Sifting"
+  "itemGroup.createsifter.main": "Create Sifting",
+  "jei.createsifter.sifting": "Sifting",
+  "jei.createsifter.chance": "Chance: %s",
+  "jei.createsifter.waterlogged": "Waterlogged",
+  "jei.createsifter.brass_required": "Brass Sifter required",
+  "jei.createsifter.results": "Possible outputs"
 }

@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'dev.marmite.sifting'
-version = '26.1.2-0.1.0-dev'
+version = '26.1.2-0.2.0'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 def createJar = rootProject.file('../mods/create-adapted-26.1.2-1.31-public-external-assets.jar')
@@ -19,6 +19,7 @@ def ponderApi = tasks.register('extractPonderApi', Copy) {
 }
 dependencies {
     implementation files(createJar)
+    compileOnly files('../mods/jei-26.1.2-neoforge-29.16.0.46.jar')
     def ponder = files(layout.buildDirectory.file('local-libs/ponder.jar')).builtBy(ponderApi)
     compileOnly ponder
     testCompileOnly ponder
@@ -61,7 +62,7 @@ tasks.named('jar') {
 }
 
 def smokeDirectory = layout.projectDirectory.dir('run-smoke-test')
-def packagedDirectory = layout.projectDirectory.dir('run-packaged-test')
+def packagedDirectory = layout.projectDirectory.dir("run-packaged-test-${project.version}")
 
 tasks.register('preparePackagedTest', Copy) {
     from(tasks.named('jar'))

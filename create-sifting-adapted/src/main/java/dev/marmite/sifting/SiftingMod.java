@@ -14,6 +14,8 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 @Mod(SiftingMod.ID)
@@ -75,6 +77,11 @@ public final class SiftingMod {
         bus.addListener(this::setup);
         bus.addListener(this::registerCapabilities);
         bus.addListener(ExternalAssets::addPack);
+        NeoForge.EVENT_BUS.addListener(this::syncRecipes);
+    }
+
+    private void syncRecipes(OnDatapackSyncEvent event) {
+        event.sendRecipes(SIFTING.get());
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

@@ -1,3 +1,8 @@
 {
-  "itemGroup.createsifter.main": "Create Sifting"
+  "itemGroup.createsifter.main": "Create Sifting",
+  "jei.createsifter.sifting": "ふるい分け",
+  "jei.createsifter.chance": "確率: %s",
+  "jei.createsifter.waterlogged": "水没が必要",
+  "jei.createsifter.brass_required": "真鍮のふるいが必要",
+  "jei.createsifter.results": "出力候補"
 }

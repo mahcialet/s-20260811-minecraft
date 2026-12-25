@@ -4,7 +4,7 @@ Minecraft 26.1.2、Java 25、NeoForge 26.1.2.130、Create: Adapted 1.31 向け�
 
 ## ビルド
 
-リポジトリルートの `mods/` に Create: Adapted の指定 JAR を用意し、以下を実行します。ルートの `mods/` は参照用です。
+リポジトリルートの `mods/` に Create: Adapted の指定 JAR と `jei-26.1.2-neoforge-29.16.0.46.jar` を用意し、以下を実行します。ルートの `mods/` は参照用です。
 
 ```sh
 cd create-sifting-adapted
@@ -12,16 +12,18 @@ cd create-sifting-adapted
 ./gradlew -PsiftingSmokeTests runSmokeTest
 ```
 
-成果物は `build/libs/create-sifting-adapted-26.1.2-0.1.0-dev.jar` です。実行時テストは `run-smoke-test/` の専用ワールドを利用します。
+成果物は `build/libs/create-sifting-adapted-26.1.2-0.2.0.jar` です。実行時テストは `run-smoke-test/` の専用ワールドを利用します。
 
 ## インストール
 
 | ゲームディレクトリからのパス | ファイル |
 | --- | --- |
 | `mods/` | `create-adapted-26.1.2-1.31-public-external-assets.jar` |
-| `mods/` | `create-sifting-adapted-26.1.2-0.1.0-dev.jar` |
+| `mods/` | `create-sifting-adapted-26.1.2-0.2.0.jar` |
 | `config/create-adapted/external-assets/` | `create-1.21.1-6.0.10.jar`、クライアントのみ |
 | `config/create-sifting-adapted/external-assets/` | `createsifter-1.21.1-2.3.0.jar`、クライアントのみ |
+
+JEI はゲーム実行時には任意です。使う場合はクライアントに JEI を入れ、JEI のアイテム一覧で砂などを右クリックすると「ふるい分け」に用途が表示されます。マルチプレイではサーバーにも同じバージョンの Create Sifting Adapted が必要です。
 
 元の 1.21.1 JAR は `config/` 配下に置いてください。`mods/` に置くと MOD ID が衝突します。Sifter のアセット JAR は指定配布版の SHA-256 を確認し、欠落や不一致はクライアントログに配置先とともに表示します。正規配布先とハッシュは [SOURCES.md](docs/SOURCES.md) にあります。
 
