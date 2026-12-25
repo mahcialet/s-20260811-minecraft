@@ -1,0 +1,30 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+license = "MIT"
+
+[[mods]]
+modId = "justhammers_material_compat"
+version = "1.0.0"
+displayName = "Just Hammers Material Compat"
+description = "Extends Just Hammers to blocks mineable with shovels and axes."
+
+[[dependencies.justhammers_material_compat]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1.2.94,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.justhammers_material_compat]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1.2]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.justhammers_material_compat]]
+modId = "justhammers"
+type = "required"
+versionRange = "[26.1.2.1]"
+ordering = "AFTER"
+side = "BOTH"

@@ -1,0 +1,8 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+license = "MIT"
+
+[[mods]]
+modId = "hammer_compat_tests"
+version = "1.0.0"
+displayName = "Hammer Compatibility Tests"
