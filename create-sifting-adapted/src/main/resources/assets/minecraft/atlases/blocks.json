@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "createsifter:item/andesite_mesh"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createsifter:item/brass_mesh"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createsifter:item/custom_mesh"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createsifter:item/string_mesh"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createsifter:item/sturdy_mesh"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "createsifter:item/zinc_mesh"
+    }
+  ]
+}

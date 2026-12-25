@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "createsifter",
+        "path": "item/(andesite|brass|custom|string|sturdy|zinc)_mesh"
+      }
+    }
+  ]
+}

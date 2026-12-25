@@ -1,0 +1,12 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    "minecraft:basalt"
+  ],
+  "processing_time": 500,
+  "results": [
+    {
+      "id": "createsifter:crushed_basalt"
+    }
+  ]
+}

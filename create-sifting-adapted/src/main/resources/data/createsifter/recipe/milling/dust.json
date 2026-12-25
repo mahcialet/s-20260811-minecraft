@@ -1,0 +1,12 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    "minecraft:sand"
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "createsifter:dust"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "createsifter:sturdy_mesh",
+    "S": "create:sturdy_sheet"
+  },
+  "pattern": [
+    " S ",
+    "SMS",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createsifter:advanced_sturdy_mesh"
+  }
+}

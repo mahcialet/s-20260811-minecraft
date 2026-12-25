@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[0,)"
+license = "MIT and LGPL-3.0-only"
+
+[[mods]]
+modId = "createsifter"
+version = "${file.jarVersion}"
+displayName = "Create Sifting Adapted"
+
+[[dependencies.createsifter]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1.2]"
+side = "BOTH"
+
+[[dependencies.createsifter]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1.2.130,26.2)"
+side = "BOTH"
+
+[[dependencies.createsifter]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.11-adapted-1.31]"
+ordering = "AFTER"
+side = "BOTH"

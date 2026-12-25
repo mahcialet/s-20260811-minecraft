@@ -1,0 +1,23 @@
+{
+  "type": "createsifter:sifting",
+  "input": "minecraft:soul_sand",
+  "mesh": {
+    "count": 1,
+    "id": "createsifter:brass_mesh"
+  },
+  "processingTime": 500,
+  "results": [
+    {
+      "chance": 0.1,
+      "id": "minecraft:quartz"
+    },
+    {
+      "chance": 0.05,
+      "id": "minecraft:nether_wart"
+    },
+    {
+      "chance": 0.1,
+      "id": "create:experience_nugget"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "createsifter:sifting",
+  "input": "createsifter:crushed_end_stone",
+  "mesh": {
+    "count": 1,
+    "id": "createsifter:sturdy_mesh"
+  },
+  "processingTime": 500,
+  "results": [
+    {
+      "chance": 0.05,
+      "id": "minecraft:ender_pearl"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:chorus_flower"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:chorus_fruit"
+    },
+    {
+      "chance": 0.05,
+      "id": "minecraft:shulker_shell"
+    },
+    {
+      "chance": 0.1,
+      "id": "create:experience_nugget"
+    }
+  ]
+}

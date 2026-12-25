@@ -1,0 +1,48 @@
+{
+  "type": "createsifter:sifting",
+  "input": "minecraft:dirt",
+  "mesh": {
+    "count": 1,
+    "id": "createsifter:brass_mesh"
+  },
+  "processingTime": 500,
+  "results": [
+    {
+      "chance": 0.4,
+      "id": "minecraft:kelp"
+    },
+    {
+      "chance": 0.3,
+      "id": "minecraft:seagrass"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:tube_coral"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:brain_coral"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:bubble_coral"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:fire_coral"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:horn_coral"
+    },
+    {
+      "chance": 0.2,
+      "id": "minecraft:prismarine_shard"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:prismarine_crystals"
+    }
+  ],
+  "waterlogged": true
+}

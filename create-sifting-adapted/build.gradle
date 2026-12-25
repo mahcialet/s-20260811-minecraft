@@ -1,0 +1,132 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'dev.marmite.sifting'
+version = '26.1.2-0.1.0-dev'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+def createJar = rootProject.file('../mods/create-adapted-26.1.2-1.31-public-external-assets.jar')
+// Create uses Ponder's interface on its public block entity base class.
+def ponderApi = tasks.register('extractPonderApi', Copy) {
+    from(zipTree(createJar)) {
+        include 'META-INF/jarjar/*ponder*.jar'
+        eachFile { path = 'ponder.jar' }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('local-libs')
+}
+dependencies {
+    implementation files(createJar)
+    def ponder = files(layout.buildDirectory.file('local-libs/ponder.jar')).builtBy(ponderApi)
+    compileOnly ponder
+    testCompileOnly ponder
+}
+
+neoForge {
+    version = '26.1.2.130'
+    mods {
+        createsifter { sourceSet sourceSets.main }
+    }
+    runs {
+        client {
+            client()
+            gameDirectory = file('run-client')
+            def world = providers.gradleProperty('siftingQuickPlayWorld').orNull
+            if (world != null) {
+                programArgument '--quickPlaySingleplayer'
+                programArgument world
+            }
+        }
+        server {
+            server()
+            gameDirectory = file('run-server')
+            programArgument '--nogui'
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    doFirst {
+        if (!createJar.isFile()) {
+            throw new GradleException("Place Create: Adapted 26.1.2/1.31 in ../mods: ${createJar.name}")
+        }
+    }
+}
+
+tasks.named('jar') {
+    manifest.attributes('Implementation-Version': project.version)
+    from('LICENSE', 'NOTICE.md', 'LICENSE-LGPL-3.0')
+}
+
+def smokeDirectory = layout.projectDirectory.dir('run-smoke-test')
+def packagedDirectory = layout.projectDirectory.dir('run-packaged-test')
+
+tasks.register('preparePackagedTest', Copy) {
+    from(tasks.named('jar'))
+    into packagedDirectory.dir('mods')
+}
+
+def withSmokeTests = providers.gradleProperty('siftingSmokeTests').isPresent()
+neoForge {
+    addModdingDependenciesTo sourceSets.test
+    if (withSmokeTests) {
+        mods.createsifter.sourceSet sourceSets.test
+    }
+    runs {
+        smokeTest {
+            server()
+            sourceSet = sourceSets.test
+            loadedMods = [mods.createsifter]
+            gameDirectory = smokeDirectory.asFile
+            programArgument '--nogui'
+        }
+        packagedTest {
+            server()
+            loadedMods = []
+            gameDirectory = packagedDirectory.asFile
+            programArgument '--nogui'
+        }
+        server { loadedMods = [mods.createsifter] }
+        client { loadedMods = [mods.createsifter] }
+    }
+}
+
+def prepareLocalServer = { directory ->
+    File properties = directory.file('server.properties').asFile
+    properties.parentFile.mkdirs()
+    properties.text = """server-ip=127.0.0.1
+server-port=0
+online-mode=false
+enable-query=false
+enable-rcon=false
+view-distance=2
+simulation-distance=2
+"""
+}
+
+tasks.named('runPackagedTest') {
+    dependsOn 'preparePackagedTest'
+    doFirst { prepareLocalServer(packagedDirectory) }
+}
+
+tasks.named('runSmokeTest') {
+    doFirst {
+        if (!withSmokeTests) {
+            throw new GradleException('Use -PsiftingSmokeTests to enable the smoke test event subscriber.')
+        }
+        prepareLocalServer(smokeDirectory)
+        java.nio.file.Files.deleteIfExists(smokeDirectory.file('sifting-smoke-result.txt').asFile.toPath())
+    }
+    doLast {
+        if (!file('run-smoke-test/sifting-smoke-result.txt').isFile()) {
+            throw new GradleException('Sifting smoke checks failed. See run-smoke-test/logs/latest.log.')
+        }
+    }
+}
+
+// Runtime checks are NeoForge event subscribers driven by runSmokeTest.
+tasks.named('test') {
+    enabled = false
+}

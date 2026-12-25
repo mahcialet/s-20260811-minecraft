@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "create:andesite_casing",
+    "C": "create:cogwheel",
+    "P": "#c:stones",
+    "S": "minecraft:stick",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "WAW",
+    "SCS",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "createsifter:sifter"
+  }
+}

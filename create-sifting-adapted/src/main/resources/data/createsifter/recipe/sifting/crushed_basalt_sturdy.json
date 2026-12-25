@@ -1,0 +1,23 @@
+{
+  "type": "createsifter:sifting",
+  "input": "createsifter:crushed_basalt",
+  "mesh": {
+    "count": 1,
+    "id": "createsifter:sturdy_mesh"
+  },
+  "processingTime": 500,
+  "results": [
+    {
+      "chance": 0.02,
+      "id": "minecraft:ancient_debris"
+    },
+    {
+      "chance": 0.01,
+      "id": "minecraft:netherite_scrap"
+    },
+    {
+      "chance": 0.1,
+      "id": "create:experience_nugget"
+    }
+  ]
+}
