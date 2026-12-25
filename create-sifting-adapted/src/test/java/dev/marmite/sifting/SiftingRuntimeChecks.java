@@ -14,6 +14,8 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -30,6 +32,16 @@ public final class SiftingRuntimeChecks {
         var server = event.getServer();
         var level = server.overworld();
         try {
+            var tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(Identifier.parse("createsifter:main"));
+            require(tab != null, "Create Sifting creative tab is registered");
+            tab.buildContents(new CreativeModeTab.ItemDisplayParameters(FeatureFlags.DEFAULT_FLAGS, false, level.registryAccess()));
+            var searchable = tab.getSearchTabDisplayItems();
+            var sifterItems = BuiltInRegistries.ITEM.entrySet().stream()
+                .filter(entry -> entry.getKey().identifier().getNamespace().equals("createsifter"))
+                .map(java.util.Map.Entry::getValue).toList();
+            require(!sifterItems.isEmpty(), "Sifter items registered");
+            require(sifterItems.stream().allMatch(item -> searchable.stream().anyMatch(stack -> stack.is(item))),
+                "Every Sifter item is visible to creative search and JEI");
             var recipe = server.getRecipeManager().getRecipes().stream()
                 .filter(holder -> holder.id().identifier().equals(Identifier.parse("createsifter:sifting/gravel_andesite")))
                 .map(holder -> (SiftingRecipe) holder.value()).findFirst().orElseThrow();

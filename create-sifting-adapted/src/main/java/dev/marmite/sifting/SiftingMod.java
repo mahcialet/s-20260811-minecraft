@@ -3,6 +3,8 @@ package dev.marmite.sifting;
 import com.simibubi.create.api.stress.BlockStressValues;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.network.chat.Component;
 import java.util.Map;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -22,6 +24,8 @@ public final class SiftingMod {
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     private static final DeferredRegister<RecipeType<?>> TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, ID);
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
+
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
     static final net.neoforged.neoforge.registries.DeferredBlock<SifterBlock> SIFTER =
         BLOCKS.registerBlock("sifter", SifterBlock::new, properties -> properties.strength(2));
@@ -59,6 +63,12 @@ public final class SiftingMod {
         }
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.createsifter.main"))
+            .icon(() -> SIFTER.get().asItem().getDefaultInstance())
+            .displayItems((parameters, output) -> ITEMS.getEntries().forEach(item -> output.accept(item.get())))
+            .build());
+        TABS.register(bus);
         ENTITIES.register(bus);
         TYPES.register(bus);
         SERIALIZERS.register(bus);
