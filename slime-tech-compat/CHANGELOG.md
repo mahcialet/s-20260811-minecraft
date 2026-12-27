@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Accept NeoForge 26.1.2 patch releases starting at 26.1.2.94. Verified dedicated-server startup and compatibility checks on 26.1.2.94 and 26.1.2.130.
+
 ## 0.4.0-dev — 2026-10-22
 
 - Make Tank safety decisions server-authoritative; client config and chunk visibility no longer block synchronized Tank displays.

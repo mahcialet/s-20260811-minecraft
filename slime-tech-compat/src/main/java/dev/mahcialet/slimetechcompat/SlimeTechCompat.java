@@ -13,7 +13,7 @@ public final class SlimeTechCompat {
         verifyTarget();
         CompatConfig.get();
         System.getLogger("SlimeTechCompat").log(System.Logger.Level.INFO,
-                "Slime Tech Compat 0.4.0-dev loaded; target SHA-256 verified. Back up before migration.");
+                "Slime Tech Compat 0.5.0 loaded; target SHA-256 verified. Back up before migration.");
     }
     private static void verifyTarget() {
         try {

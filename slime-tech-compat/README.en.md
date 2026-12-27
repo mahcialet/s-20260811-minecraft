@@ -1,4 +1,4 @@
-# Slime Tech Compat 0.4.0-dev
+# Slime Tech Compat 0.5.0
 
 [日本語 / full operational instructions](README.md)
 
@@ -22,7 +22,7 @@ Independent compatibility patch for **Slime Tech 0.1.44**, **Minecraft 26.1.2**,
 
 Stop the server and back up the world, mods, and configuration. Keep the backup unchanged. If possible, start a test copy with the old mods and configuration, drain Pump buffers containing third-party dynamically numbered fluids, then shut it down normally before upgrading that copy. See the [migration procedure](docs/MIGRATION.md).
 
-Remove old `slime-tech-compat-0.1.0.jar` / `0.2.0.jar` / `0.3.0.jar`; install `slime-tech-compat-0.4.0-dev.jar` on client and server alongside the unchanged `slime_tech-0.1.44.jar`. JEI is an optional client dependency.
+Remove old `slime-tech-compat-0.1.0.jar` / `0.2.0.jar` / `0.3.0.jar` / `0.4.0-dev.jar`; install `slime-tech-compat-0.5.0.jar` on client and server alongside the unchanged `slime_tech-0.1.44.jar`. JEI is an optional client dependency.
 
 Configuration is generated at `config/slime-tech-compat.properties`:
 
@@ -46,7 +46,7 @@ Use Java 25 and the bundled Gradle wrapper. Supply `../mods/slime_tech-0.1.44.ja
 ./gradlew runClient
 ```
 
-The output is `build/libs/slime-tech-compat-0.4.0-dev.jar`. JEI is on the client run classpath only. Actual test results and outstanding manual tests are recorded in [verification](docs/VERIFICATION.md). The old `tools/offline_verify.py` belongs to the 0.3.0 reference and is not a substitute for these real-dependency checks. Run it only in a separate extraction of the reference so it cannot overwrite current artifacts.
+The output is `build/libs/slime-tech-compat-0.5.0.jar`. JEI is on the client run classpath only. Actual test results and outstanding manual tests are recorded in [verification](docs/VERIFICATION.md). The old `tools/offline_verify.py` belongs to the 0.3.0 reference and is not a substitute for these real-dependency checks. Run it only in a separate extraction of the reference so it cannot overwrite current artifacts.
 
 Run `./gradlew artifactHashes` to also generate the source ZIP and checksums. All release artifacts (JAR, source ZIP and `SHA256SUMS`) are written to `build/libs/`, matching the other mods. Verify them with `cd build/libs && sha256sum -c SHA256SUMS`.
 
@@ -64,5 +64,5 @@ The original JAR hash is `f8ea80558f7f229314fa026311c194aa956f773bc235a76d7598b0
 
 For Furnace hidden-buffer cleanup, Slimy Sand movement, generic Item Tube interoperability and other original behaviors, consult the [issue status](docs/ISSUES.md) when planning tests. These areas retain the original mod behavior. The patch is MIT-licensed; the original mod's license remains separate. See [verification details](docs/VERIFICATION.md) and [implementation notes](docs/IMPLEMENTATION.md).
 
-Runtime verification also checks the entire original JAR SHA-256 before world loading. NeoForge is pinned to 26.1.2.94. ST-022 converts only whole 1,000 mB items when storage has room. See [migration and rollback](docs/MIGRATION.md).
+Runtime verification also checks the entire original JAR SHA-256 before world loading. NeoForge supports the 26.1.2 series starting at 26.1.2.94. ST-022 converts only whole 1,000 mB items when storage has room. See [migration and rollback](docs/MIGRATION.md).
 

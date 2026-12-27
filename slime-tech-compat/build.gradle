@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
 }
 group = 'dev.mahcialet'
-version = '0.4.0-dev'
+version = '0.5.0'
 base { archivesName = 'slime-tech-compat' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 

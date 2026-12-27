@@ -1,4 +1,4 @@
-# Slime Tech Compat 0.4.0-dev
+# Slime Tech Compat 0.5.0
 
 [English](README.en.md)
 
@@ -12,9 +12,9 @@ Slime Tech **0.1.44** / Minecraft **26.1.2** / NeoForge 向けの独立互換パ
 |---|---|
 | 元MOD | `slime_tech-0.1.44.jar` のみ |
 | Minecraft | `26.1.2` |
-| NeoForge | 検証対象 `26.1.2.94`（元MODの下限は `26.1.2.30-beta`） |
+| NeoForge | `26.1.2.94` 以降の 26.1.2 系（元MODの下限は `26.1.2.30-beta`） |
 | JEI | クライアント任意依存。APIの基準は `29.16.0.46` |
-| 互換パッチ | `slime_tech_compat` / `0.4.0-dev` |
+| 互換パッチ | `slime_tech_compat` / `0.5.0` |
 | パッチのライセンス | MIT。元MODの許諾とは別です。 |
 
 解析対象の元JAR SHA-256:
@@ -23,7 +23,7 @@ Slime Tech **0.1.44** / Minecraft **26.1.2** / NeoForge 向けの独立互換パ
 f8ea80558f7f229314fa026311c194aa956f773bc235a76d7598b0a26d3030bb
 ```
 
-別版や同名の改変JARは対象外です。ビルド時と実行時のMod構築時に元JAR全体のSHA-256を確認します。NeoForgeは26.1.2.94に固定し、版・注入数の不一致も拒否します。
+別版や同名の改変JARは対象外です。ビルド時と実行時のMod構築時に元JAR全体のSHA-256を確認します。NeoForge は 26.1.2.94 以降の 26.1.2 系を受け入れます。Mixin の注入数も検査します。
 
 かまどの端数保存で素材未消費の流体が増えるST-022も修正しました。移行・停止・復元は[移行手順](docs/MIGRATION.md)を参照してください。
 
@@ -65,7 +65,7 @@ f8ea80558f7f229314fa026311c194aa956f773bc235a76d7598b0a26d3030bb
 ## 導入
 
 1. **サーバーを停止し、ワールド・config・modsのバックアップを取ります。** コピーしたワールドを試験用に用意します。
-2. `slime-tech-compat-0.1.0.jar` 、`0.2.0.jar` または `0.3.0.jar` を外し、`slime-tech-compat-0.4.0-dev.jar` に置換します。元の `slime_tech-0.1.44.jar` は残します。クライアント・サーバーとも同じパッチを使用してください。
+2. `slime-tech-compat-0.1.0.jar` 、`0.2.0.jar` 、`0.3.0.jar` または `0.4.0-dev.jar` を外し、`slime-tech-compat-0.5.0.jar` に置換します。元の `slime_tech-0.1.44.jar` は残します。クライアント・サーバーとも同じパッチを使用してください。
 3. コピー上で起動し、ログ・採掘・タンク・Pump再読込・JEIを確認します。[試験手順](docs/VERIFICATION.md#実機で未実施の受け入れ試験)
 
 JEI表示を使うクライアントにはJEIを追加します。専用サーバーはJEIなしで起動・保存・終了を確認済みです。共通パッチとクライアント表示を分離した構成で、詳細は[検証記録](docs/VERIFICATION.md)にあります。
@@ -117,7 +117,7 @@ Java 25と同梱Gradle wrapperを使用します。`../mods/slime_tech-0.1.44.ja
 ./gradlew runClient
 ```
 
-成果物は `build/libs/slime-tech-compat-0.4.0-dev.jar` です。JEIは `runClient` の実行時クラスパスに追加します。NeoForge版を変更する場合は `gradle.properties` と厳密な版チェックを見直し、適用と動作を再検証してください。
+成果物は `build/libs/slime-tech-compat-0.5.0.jar` です。JEIは `runClient` の実行時クラスパスに追加します。別の NeoForge パッチ版で検証するには `-Pneo_version=26.1.2.130` のように指定します。
 
 配布用のソースZIPとSHA-256一覧も作る場合は `./gradlew artifactHashes` を実行します。JAR・ソースZIP・`SHA256SUMS` は、他MODと同じ `build/libs/` にまとめて出力します。`cd build/libs && sha256sum -c SHA256SUMS` で照合できます。
 

@@ -16,7 +16,7 @@ public final class CompatConfig {
                            int maxTankNetworkMembers) { }
     private static volatile Settings settings;
     private static final String DEFAULT_FILE = """
-            # Slime Tech Compat 0.4.0-dev -- restart after changing this file.
+            # Slime Tech Compat 0.5.0 -- restart after changing this file.
             # Keep false to preserve existing lava/mod-fluid source pumps.
             # true: refuse non-water source blocks; does NOT implement consuming pumps.
             blockNonWaterWorldSources=false

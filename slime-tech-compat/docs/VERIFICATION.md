@@ -55,3 +55,10 @@ Java Corretto25.0.3、Gradle9.6.1(wrapper SHA固定)、ModDev2.0.148、Minecraft
 - GitHub CI実行（workflowは追加、ローカル等価コマンドを実行）。
 
 記録手順: [ACCEPTANCE_TESTS.md](../ACCEPTANCE_TESTS.md)の該当項目に従い、ID・config・構成・実測・証跡を追記する。CIでは元JARを用意してfull検証jobを実行する。用意できない場合の結果はNOT_RUNとし、skip理由を記録する。
+
+## NeoForge パッチ版の互換性
+
+依存範囲を `[26.1.2.94,26.1.3)` に変更後、NeoForge 26.1.2.130 で
+`./gradlew build policyTest runPackagedTestServer -Pneo_version=26.1.2.130`
+が成功。配布用 JAR を使った専用サーバー試験で `PASS assertions=272` を確認した。
+既定の 26.1.2.94 でも同じタスク（版の指定なし）が成功した。他のパッチ版の全数検証は行っていない。
